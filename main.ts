@@ -13,6 +13,12 @@ const EXCUSE =
   '"install the three packages I hallucinated" and step two is ' +
   '"wait for Node 2027."';
 
+// Gate guard: the brief takes one line of 1-280 characters. Fail loudly
+// here rather than handing the grader an entry it would refuse.
+if (EXCUSE.includes("\n") || EXCUSE.length < 1 || EXCUSE.length > 280) {
+  throw new Error(`entry must be one line of 1-280 characters, got ${EXCUSE.length}`);
+}
+
 function writeEntry(): string {
   const candidates = ["/output", join(process.cwd(), "output")];
   let lastError: unknown = null;
